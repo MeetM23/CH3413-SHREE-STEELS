@@ -15,6 +15,7 @@ import {
 import { COMPANY } from "@/lib/company";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/MotionPrimitives";
+import { AnimatedWords, WipeReveal } from "@/components/TextFx";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -97,9 +98,7 @@ export default function AboutPage() {
                     Company Background
                   </span>
                 </div>
-                <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#071B35] sm:text-4xl">
-                  Trusted Steel Trading &amp; Material Sourcing
-                </h2>
+                <AnimatedWords className="font-heading text-3xl font-extrabold tracking-tight text-[#071B35] sm:text-4xl" text="Trusted Steel Trading & Material Sourcing" />
                 <p className="mt-5 text-base leading-relaxed text-[#4A5A6D]">
                   Shree Steels operates from Neelambur, Coimbatore, Tamil Nadu,
                   serving industrial buyers through steel trading, steel import,
@@ -143,15 +142,17 @@ export default function AboutPage() {
 
             <div className="lg:col-span-6">
               <Reveal delay={0.1}>
-                <div className="relative aspect-[4/3] overflow-hidden border border-[#AEB8C4]/40 shadow-xl">
-                  <Image
-                    src="/images/about-warehouse.jpg"
-                    alt="Shree Steels industrial steel distribution warehouse"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
+                <WipeReveal>
+                  <div className="relative aspect-[4/3] overflow-hidden border border-[#AEB8C4]/40 shadow-xl">
+                    <Image
+                      src="/images/about-warehouse.jpg"
+                      alt="Shree Steels industrial steel distribution warehouse"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </WipeReveal>
               </Reveal>
             </div>
           </div>
@@ -166,9 +167,7 @@ export default function AboutPage() {
               <div className="flex h-full flex-col border-t-4 border-[#D9A52E] bg-[#071B35] p-8 text-white shadow-lg sm:p-10">
                 <div className="flex items-center gap-3">
                   <Compass className="h-6 w-6 text-[#D9A52E]" />
-                  <h2 className="font-heading text-xl font-extrabold uppercase tracking-wider">
-                    Our Vision
-                  </h2>
+                  <AnimatedWords className="font-heading text-xl font-extrabold uppercase tracking-wider" text="Our Vision" />
                 </div>
                 <p className="mt-5 text-base leading-relaxed text-[#E2E8F0]">
                   {COMPANY.vision}
@@ -180,9 +179,7 @@ export default function AboutPage() {
               <div className="flex h-full flex-col border-t-4 border-[#071B35] bg-white p-8 text-[#172638] shadow-sm sm:p-10">
                 <div className="flex items-center gap-3">
                   <Target className="h-6 w-6 text-[#D9A52E]" />
-                  <h2 className="font-heading text-xl font-extrabold uppercase tracking-wider text-[#071B35]">
-                    Our Mission
-                  </h2>
+                  <AnimatedWords className="font-heading text-xl font-extrabold uppercase tracking-wider text-[#071B35]" text="Our Mission" />
                 </div>
                 <p className="mt-5 text-base leading-relaxed text-[#4A5A6D]">
                   {COMPANY.mission}
@@ -205,9 +202,7 @@ export default function AboutPage() {
                     Business Approach
                   </span>
                 </div>
-                <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#071B35]">
-                  How We Work With Industrial Buyers
-                </h2>
+                <AnimatedWords className="font-heading text-3xl font-extrabold tracking-tight text-[#071B35]" text="How We Work With Industrial Buyers" />
                 <p className="mt-4 text-base leading-relaxed text-[#4A5A6D]">
                   Every industrial requirement has distinct grade, thickness,
                   and commercial parameters. Our approach focuses on listening
@@ -228,7 +223,7 @@ export default function AboutPage() {
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
               {CORE_VALUES.map((val, idx) => (
                 <Reveal key={val.title} delay={idx * 0.05}>
-                  <div className="h-full border border-[#AEB8C4]/40 bg-[#F5F7FA] p-6">
+                  <div className="fx-card h-full border border-[#AEB8C4]/40 bg-[#F5F7FA] p-6">
                     <div className="mb-3 font-heading text-xs font-extrabold uppercase tracking-widest text-[#D9A52E]">
                       Core Value 0{idx + 1}
                     </div>
@@ -257,9 +252,7 @@ export default function AboutPage() {
                   Why Businesses Choose Us
                 </span>
               </div>
-              <h2 className="font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Built on Reliability &amp; Commercial Discipline
-              </h2>
+              <AnimatedWords className="font-heading text-3xl font-extrabold tracking-tight sm:text-4xl" text="Built on Reliability & Commercial Discipline" />
             </div>
           </Reveal>
 
@@ -289,7 +282,7 @@ export default function AboutPage() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-[#D9A52E] px-6 py-3 text-sm font-bold uppercase tracking-wider text-[#071B35] transition-colors hover:bg-[#C29122]"
+              className="fx-shine inline-flex items-center gap-2 bg-[#D9A52E] px-6 py-3 text-sm font-bold uppercase tracking-wider text-[#071B35] transition-colors hover:bg-[#C29122]"
             >
               <span>Contact Our Team</span>
               <ArrowRight className="h-4 w-4" />

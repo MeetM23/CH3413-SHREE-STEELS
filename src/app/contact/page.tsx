@@ -12,6 +12,7 @@ import { COMPANY } from "@/lib/company";
 import { PageHeader } from "@/components/PageHeader";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Reveal } from "@/components/MotionPrimitives";
+import { AnimatedWords } from "@/components/TextFx";
 
 export const metadata: Metadata = {
   title: "Contact Us | Request a Steel Quote",
@@ -44,9 +45,7 @@ export default function ContactPage() {
                       <span className="text-xs font-bold uppercase tracking-widest text-[#D9A52E]">
                         {COMPANY.tagline}
                       </span>
-                      <h2 className="mt-1 font-heading text-2xl font-extrabold">
-                        {COMPANY.name}
-                      </h2>
+                      <AnimatedWords className="mt-1 font-heading text-2xl font-extrabold" text={COMPANY.name} />
                     </div>
                     <div className="inline-flex items-center gap-1.5 border border-[#D9A52E]/40 bg-[#0B2343] px-2.5 py-1 text-[11px] font-bold text-[#D9A52E]">
                       <ShieldCheck className="h-3.5 w-3.5" />
@@ -154,9 +153,7 @@ export default function ContactPage() {
                     <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D9A52E]">
                       Direct Quotation
                     </span>
-                    <h2 className="mt-1 font-heading text-2xl font-extrabold text-[#071B35] sm:text-3xl">
-                      Send a Business Enquiry
-                    </h2>
+                    <AnimatedWords className="mt-1 font-heading text-2xl font-extrabold text-[#071B35] sm:text-3xl" text="Send a Business Enquiry" />
                     <p className="mt-2 text-sm text-[#4A5A6D]">
                       Share your steel product, grade, and quantity
                       requirements. Our team will respond promptly.
@@ -179,9 +176,7 @@ export default function ContactPage() {
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D9A52E]">
                 Location Map
               </span>
-              <h2 className="mt-1 font-heading text-2xl font-extrabold text-[#071B35]">
-                Visit Us in Neelambur, Coimbatore
-              </h2>
+              <AnimatedWords className="mt-1 font-heading text-2xl font-extrabold text-[#071B35]" text="Visit Us in Neelambur, Coimbatore" />
               <p className="mt-1 text-xs text-[#4A5A6D] sm:text-sm">
                 {COMPANY.address}
               </p>

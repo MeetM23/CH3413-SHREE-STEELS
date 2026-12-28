@@ -365,11 +365,22 @@ export function EnquiryForm({
                 className="w-full border border-[#AEB8C4] bg-white px-3.5 py-2.5 text-sm text-[#172638] transition-colors focus:border-[#071B35] focus:outline-none"
               >
                 <option value="">Select type / grade (optional)</option>
-                {selectedCategoryObj.types.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
+                <optgroup label="Types">
+                  {selectedCategoryObj.types.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </optgroup>
+                {selectedCategoryObj.grades && (
+                  <optgroup label="Grades & Specifications">
+                    {selectedCategoryObj.grades.map((g) => (
+                      <option key={g.name} value={g.name}>
+                        {g.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
               </select>
             ) : (
               <input

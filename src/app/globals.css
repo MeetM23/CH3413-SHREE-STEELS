@@ -40,3 +40,147 @@ h1, h2, h3, h4, h5, h6 {
     linear-gradient(to bottom, rgba(174, 184, 196, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+/* ---------- Text and component animations ---------- */
+
+@keyframes fx-rise {
+  from { transform: translateY(115%) rotate(4deg); }
+  to { transform: none; }
+}
+@keyframes fx-shimmer {
+  to { background-position: -200% 0; }
+}
+@keyframes fx-sweep {
+  0%, 70% { transform: translateX(-160%) skewX(-20deg); }
+  100% { transform: translateX(360%) skewX(-20deg); }
+}
+@keyframes fx-marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes fx-dash {
+  to { stroke-dashoffset: -120; }
+}
+@keyframes fx-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@layer components {
+  .fx-mask {
+    display: inline-block;
+    overflow: clip;
+    vertical-align: top;
+    /* room for descenders so the mask doesn't cut them off */
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  .fx-word { display: inline-block; transform-origin: left bottom; }
+  .fx-gold {
+    background: linear-gradient(100deg, #d9a52e 35%, #ffe9ab 50%, #d9a52e 65%) 0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* gold sheen that crosses primary buttons every few seconds */
+  .fx-shine { position: relative; overflow: clip; }
+  .fx-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+    transform: translateX(-160%);
+    pointer-events: none;
+  }
+
+  /* cards: gold edge draws along the bottom, light passes across on hover */
+  .fx-card { position: relative; overflow: clip; }
+  .fx-card::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3px;
+    background: #d9a52e;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fx-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgb(217 165 46 / 0.14), transparent);
+    transform: translateX(-160%) skewX(-20deg);
+    pointer-events: none;
+  }
+  .fx-card:hover::after { transform: scaleX(1); }
+  .fx-card:hover::before {
+    transform: translateX(360%) skewX(-20deg);
+    transition: transform 0.8s ease;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-words .fx-word {
+    transform: translateY(115%) rotate(4deg);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i) * 55ms);
+  }
+  .fx-words[data-shown] .fx-word { transform: none; }
+  .fx-words[data-load] .fx-word {
+    animation: fx-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 70ms + 80ms);
+  }
+  .fx-words .fx-gold { animation: fx-shimmer 3.5s linear infinite; }
+  .fx-words[data-load] .fx-gold {
+    animation:
+      fx-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 70ms + 80ms) both,
+      fx-shimmer 3.5s linear infinite;
+  }
+
+  /* hero stages: supporting copy follows the headline in */
+  .fx-stage .fx-follow {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fx-stage[data-shown] .fx-follow { opacity: 1; transform: none; transition-delay: 0.3s; }
+  .fx-stage .fx-rule { transform-origin: left; transition: transform 0.6s ease 0.1s; transform: scaleX(0); }
+  .fx-stage[data-shown] .fx-rule { transform: none; }
+
+  .fx-shine::after { animation: fx-sweep 4.5s ease-in-out infinite; }
+
+  .fx-wipe { position: relative; }
+  .fx-wipe > * { clip-path: inset(0 100% 0 0); transition: clip-path 0.9s cubic-bezier(0.76, 0, 0.24, 1); }
+  .fx-wipe[data-shown] > * { clip-path: inset(0 -5% -10% -5%); }
+  .fx-wipe::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: #d9a52e;
+    opacity: 0;
+    pointer-events: none;
+    transition: left 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.3s ease 0.7s;
+  }
+  .fx-wipe:not([data-shown])::after { left: 0; }
+  .fx-wipe[data-shown]::after { left: calc(100% - 4px); }
+
+  .fx-marquee { animation: fx-marquee 38s linear infinite; }
+  .fx-marquee-wrap:hover .fx-marquee { animation-play-state: paused; }
+
+  .fx-route { animation: fx-dash 6s linear infinite; }
+
+  /* touch screens have no hover, so card edges draw as they scroll into view */
+  @supports (animation-timeline: view()) {
+    @media (hover: none) {
+      .fx-card::after {
+        animation: fx-line linear both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 40%;
+      }
+    }
+  }
+}

@@ -37,7 +37,7 @@ export function BrandLogo({
       </div>
       {showTagline && (
         <span
-          className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] leading-none ${taglineColor}`}
+          className={`mt-1 whitespace-nowrap text-[8.5px] font-semibold uppercase tracking-[0.11em] leading-none sm:text-[10px] sm:tracking-[0.18em] ${taglineColor}`}
         >
           Steel Traders | Import &amp; Export
         </span>

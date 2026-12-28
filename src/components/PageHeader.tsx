@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { AnimatedWords } from "@/components/TextFx";
 
 interface PageHeaderProps {
   title: string;
@@ -35,9 +36,7 @@ export function PageHeader({
               {label}
             </span>
           </div>
-          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            {title}
-          </h1>
+          <AnimatedWords as="h1" onLoad className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl" text={title} />
           <p className="mt-4 text-base leading-relaxed text-[#AEB8C4] sm:text-lg">
             {subtitle}
           </p>

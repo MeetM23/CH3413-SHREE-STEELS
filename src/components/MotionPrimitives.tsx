@@ -5,6 +5,8 @@ import {
   motion,
   useInView,
   useReducedMotion,
+  useScroll,
+  useTransform,
   animate,
 } from "framer-motion";
 
@@ -27,7 +29,8 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
     <motion.div
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      // a fraction of the element would never be reached on very tall blocks
+      viewport={{ once: true, amount: "some", margin: "0px 0px -60px 0px" }}
       transition={{ duration: 0.5, delay, ease: INDUSTRIAL_EASE }}
       className={className}
     >
@@ -195,5 +198,57 @@ export function AnimatedNumber({
       {shouldReduceMotion ? target : display}
       {suffix}
     </span>
+  );
+}
+
+
+/** Scroll-linked parallax: child drifts and scales slightly as it crosses the viewport. */
+export function ParallaxLayer({
+  children,
+  className = "",
+  distance = 36,
+}: {
+  children: ReactNode;
+  className?: string;
+  distance?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [-distance, distance]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.14, 1.08, 1.14]);
+
+  return (
+    <div ref={ref} className={`overflow-hidden ${className}`}>
+      <motion.div
+        style={reduce ? undefined : { y, scale }}
+        className="relative h-full w-full"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/** Gold bar that fills as its section scrolls through the viewport. */
+export function ScrollFillBar({ className = "" }: { className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 90%", "start 35%"],
+  });
+  const width = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
+  return (
+    <div ref={ref} className={`h-0.5 overflow-hidden bg-white/15 ${className}`}>
+      <motion.div
+        style={{ width: reduce ? "100%" : width }}
+        className="h-full bg-[#D9A52E]"
+      />
+    </div>
   );
 }

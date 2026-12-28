@@ -5,7 +5,9 @@ import Image from "next/image";
 import { Check, ArrowRight, Layers, ShieldCheck } from "lucide-react";
 import { PRODUCT_CATEGORIES, COMPANY } from "@/lib/company";
 import { EnquiryModal } from "./EnquiryModal";
-import { Reveal } from "./MotionPrimitives";
+import { Reveal, ParallaxLayer } from "./MotionPrimitives";
+import { PlateTypeCards } from "./PlateTypeCards";
+import { AnimatedWords } from "@/components/TextFx";
 
 export function ProductsCatalogue() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
@@ -73,97 +75,165 @@ export function ProductsCatalogue() {
                 id={product.slug}
                 className="scroll-mt-28 border border-[#AEB8C4]/40 bg-white shadow-sm"
               >
-                <div className="grid lg:grid-cols-12">
-                  {/* Product Image */}
-                  <div
-                    className={`relative min-h-[280px] bg-[#071B35] lg:col-span-5 ${
-                      index % 2 === 1 ? "lg:order-2" : ""
-                    }`}
-                  >
-                    <Image
-                      src={product.image}
-                      alt={product.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071B35]/60 via-transparent to-transparent" />
-                    <div className="absolute bottom-4 left-4 border-l-2 border-[#D9A52E] bg-[#071B35]/85 px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-                      {product.shortTitle}
+                {/* Top: image + overview */}
+                <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+                  <div className="lg:col-span-5">
+                    <div className="relative aspect-[4/3] overflow-hidden border border-[#AEB8C4]/40 bg-[#071B35] shadow-md">
+                      <ParallaxLayer className="absolute inset-0" distance={22}>
+                        <Image
+                          src={product.image}
+                          alt={product.imageAlt}
+                          fill
+                          quality={90}
+                          sizes="(max-width: 1024px) 100vw, 480px"
+                          className="object-cover"
+                        />
+                      </ParallaxLayer>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#071B35]/55 via-transparent to-transparent" />
+                      <div className="absolute bottom-4 left-4 border-l-2 border-[#D9A52E] bg-[#071B35]/85 px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
+                        {product.shortTitle}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Product Details */}
-                  <div className="p-6 sm:p-10 lg:col-span-7">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#D9A52E]">
-                        <Layers className="h-3.5 w-3.5" />
-                        Category 0{index + 1}
-                      </span>
-                    </div>
-
-                    <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#071B35] sm:text-3xl">
-                      {product.name}
-                    </h2>
-                    <p className="mt-3 text-base leading-relaxed text-[#4A5A6D]">
+                  <div className="relative lg:col-span-7">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-4 right-0 select-none font-heading text-7xl font-extrabold leading-none text-[#071B35]/[0.05] sm:text-8xl"
+                    >
+                      0{index + 1}
+                    </span>
+                    <span className="relative inline-flex items-center gap-2 bg-[#071B35] px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#D9A52E]">
+                      <Layers className="h-3.5 w-3.5" />
+                      Category 0{index + 1}
+                    </span>
+                    <AnimatedWords className="relative mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#071B35] sm:text-4xl" text={product.name} />
+                    <div className="mt-3 h-1 w-14 bg-[#D9A52E]" />
+                    <p className="mt-4 text-base leading-relaxed text-[#4A5A6D]">
                       {product.description}
                     </p>
-
-                    <div className="mt-7 grid gap-6 border-t border-[#AEB8C4]/30 pt-6 sm:grid-cols-2">
-                      {/* Available Types */}
-                      <div>
-                        <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#071B35]">
-                          Available Types &amp; Grades
-                        </h3>
-                        <ul className="mt-3 space-y-2 text-sm text-[#172638]">
-                          {product.types.map((type) => (
-                            <li key={type} className="flex items-start gap-2">
-                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A52E]" />
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleEnquiry(product.name, type)
-                                }
-                                className="text-left transition-colors hover:text-[#071B35] hover:underline decoration-[#D9A52E] underline-offset-4"
-                                title={`Request enquiry for ${type}`}
-                              >
-                                {type}
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Industrial Applications */}
-                      <div>
-                        <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#071B35]">
-                          Industrial Applications
-                        </h3>
-                        <ul className="mt-3 space-y-2 text-sm text-[#4A5A6D]">
-                          {product.applications.map((app) => (
-                            <li key={app} className="flex items-start gap-2">
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#071B35]" />
-                              <span>{app}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[#AEB8C4]/30 pt-6">
-                      <button
-                        type="button"
-                        onClick={() => handleEnquiry(product.name)}
-                        className="inline-flex items-center gap-2 bg-[#D9A52E] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#071B35] shadow-sm transition-colors hover:bg-[#C29122]"
-                      >
-                        <span>Request Product Enquiry</span>
-                        <ArrowRight className="h-4 w-4" />
-                      </button>
-                      <span className="text-xs text-[#4A5A6D]">
-                        Click any grade above to pre-fill your enquiry
-                      </span>
-                    </div>
+                    <ul className="mt-5 space-y-2 text-sm text-[#172638]">
+                      {product.applications.slice(0, 3).map((app) => (
+                        <li key={app} className="flex items-start gap-2.5">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A52E]" />
+                          <span>{app}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={() => handleEnquiry(product.name)}
+                      className="fx-shine mt-6 inline-flex items-center gap-2 bg-[#D9A52E] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#071B35] shadow-sm transition-colors hover:bg-[#C29122]"
+                    >
+                      <span>Request Product Enquiry</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
                   </div>
+                </div>
+
+                {/* Key facts row */}
+                <div className="grid grid-cols-2 gap-3 px-6 sm:px-8 lg:grid-cols-4">
+                  {[
+                    { value: String(product.types.length), label: "Product Types" },
+                    {
+                      value: product.grades ? String(product.grades.length) : "Multiple",
+                      label: product.grades ? "Standard Grades" : "Grades Available",
+                    },
+                    { value: "ISO", label: "9001:2015 Certified", gold: true },
+                    { value: "Custom", label: "Sourcing on Request" },
+                  ].map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="border border-[#AEB8C4]/40 border-t-2 border-t-[#D9A52E] bg-[#F5F7FA] px-4 py-3.5"
+                    >
+                      <div
+                        className={`font-heading text-xl font-extrabold ${
+                          fact.gold ? "text-[#D9A52E]" : "text-[#071B35]"
+                        }`}
+                      >
+                        {fact.value}
+                      </div>
+                      <div className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-[#4A5A6D]">
+                        {fact.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Details */}
+                <div className="space-y-7 p-6 sm:p-8">
+                  <div>
+                    <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#071B35]">
+                      Available Types
+                    </h3>
+                    {product.id === "steel-plates" ? (
+                      <PlateTypeCards onEnquire={(type) => handleEnquiry(product.name, type)} />
+                    ) : (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {product.types.map((type) => (
+                          <button
+                            key={type}
+                            type="button"
+                            onClick={() => handleEnquiry(product.name, type)}
+                            title={`Request enquiry for ${type}`}
+                            className="inline-flex items-center gap-1.5 border border-[#AEB8C4]/60 bg-white px-3 py-2 text-xs font-semibold text-[#071B35] transition-colors hover:border-[#D9A52E] hover:bg-[#071B35] hover:text-white"
+                          >
+                            <Check className="h-3.5 w-3.5 text-[#D9A52E]" />
+                            <span>{type}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#071B35]">
+                      Industrial Applications
+                    </h3>
+                    <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                      {product.applications.map((app) => (
+                        <li
+                          key={app}
+                          className="border-l-2 border-[#D9A52E] bg-[#F5F7FA] px-3.5 py-3 text-sm leading-snug text-[#172638]"
+                        >
+                          {app}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {product.grades && (
+                    <div>
+                      <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#071B35]">
+                        Grades &amp; Specifications Available
+                      </h3>
+                      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        {product.grades.map((grade) => (
+                          <button
+                            key={grade.name}
+                            type="button"
+                            onClick={() => handleEnquiry(product.name, grade.name)}
+                            title={`Request enquiry for ${grade.name}`}
+                            className="fx-card border border-[#AEB8C4]/40 bg-[#F5F7FA] p-4 text-left transition-colors hover:border-[#D9A52E]"
+                          >
+                            <span className="inline-block bg-[#071B35] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#D9A52E]">
+                              {grade.standard}
+                            </span>
+                            <div className="mt-2 font-heading text-sm font-bold text-[#071B35]">
+                              {grade.name}
+                            </div>
+                            <p className="mt-1.5 text-xs leading-relaxed text-[#4A5A6D]">
+                              {grade.description}
+                            </p>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <p className="border-t border-[#AEB8C4]/30 pt-5 text-xs text-[#4A5A6D]">
+                    Click any type or grade above to pre-fill your enquiry.
+                  </p>
                 </div>
               </article>
             </Reveal>

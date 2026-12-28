@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
-import { COMPANY, NAV_LINKS, PRODUCT_CATEGORIES } from "@/lib/company";
+import { COMPANY, PRODUCT_CATEGORIES, SERVICES } from "@/lib/company";
 
 export function Footer() {
   return (
@@ -39,16 +39,16 @@ export function Footer() {
         <div className="mt-6 grid grid-cols-2 gap-6 border-t border-white/10 pt-5">
           <div>
             <h3 className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9A52E]">
-              Navigation
+              Our Services
             </h3>
             <ul className="mt-2.5 space-y-2 text-xs font-medium text-[#E2E8F0]">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
+              {SERVICES.map((service) => (
+                <li key={service.id}>
                   <Link
-                    href={link.href}
+                    href={`/services#${service.slug}`}
                     className="inline-block transition-colors hover:text-[#D9A52E]"
                   >
-                    {link.label}
+                    {service.name}
                   </Link>
                 </li>
               ))}
@@ -103,20 +103,20 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
+          {/* Column 2: Our Services */}
           <div>
             <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
-              Quick Links
+              Our Services
             </h3>
             <div className="mt-2 h-0.5 w-10 bg-[#D9A52E]" />
             <ul className="mt-5 space-y-2.5 text-sm">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
+              {SERVICES.map((service) => (
+                <li key={service.id}>
                   <Link
-                    href={link.href}
+                    href={`/services#${service.slug}`}
                     className="inline-flex items-center gap-1.5 text-[#AEB8C4] transition-colors hover:text-[#D9A52E]"
                   >
-                    <span>{link.label}</span>
+                    <span>{service.name}</span>
                   </Link>
                 </li>
               ))}
@@ -188,7 +188,7 @@ export function Footer() {
 
       {/* Bottom Copyright Bar */}
       <div className="border-t border-white/10 bg-[#051428]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1.5 px-4 py-3.5 text-center text-xs text-[#AEB8C4] sm:flex-row sm:px-6 sm:py-4 sm:text-left">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-1.5 px-4 py-3.5 pr-16 text-left text-[11px] text-[#AEB8C4] sm:flex-row sm:items-center sm:px-6 sm:py-4 sm:pr-56 sm:text-xs">
           <p>Copyright &copy; 2026 Shree Steels. All Rights Reserved.</p>
           <p className="hidden sm:block">
             Contact Person: {COMPANY.contactPerson} | Coimbatore, Tamil Nadu

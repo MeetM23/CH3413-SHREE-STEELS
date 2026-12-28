@@ -80,7 +80,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative px-4 py-2 text-sm font-semibold tracking-wide transition-colors ${
+                  className={`relative whitespace-nowrap px-2.5 py-2 text-sm font-semibold tracking-wide transition-colors xl:px-4 ${
                     isActive
                       ? "text-[#071B35]"
                       : "text-[#4A5A6D] hover:text-[#071B35]"
@@ -97,7 +97,7 @@ export function Header() {
                         stiffness: 380,
                         damping: 32,
                       }}
-                      className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#D9A52E]"
+                      className="absolute bottom-0 left-2.5 right-2.5 h-0.5 xl:left-4 xl:right-4 bg-[#D9A52E]"
                     />
                   )}
                 </Link>
@@ -109,7 +109,7 @@ export function Header() {
           <div className="flex items-center gap-3">
             <Link
               href="/contact"
-              className="hidden items-center gap-2 bg-[#D9A52E] px-5 py-2.5 text-sm font-bold text-[#071B35] shadow-sm transition-all hover:bg-[#C29122] sm:inline-flex"
+              className="hidden items-center gap-2 whitespace-nowrap bg-[#D9A52E] px-5 py-2.5 text-sm font-bold text-[#071B35] shadow-sm transition-all hover:bg-[#C29122] sm:inline-flex"
             >
               <span>Request a Quote</span>
               <ArrowRight className="h-4 w-4" />

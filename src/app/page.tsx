@@ -22,15 +22,18 @@ import {
   BUSINESS_ACTIVITIES,
 } from "@/lib/company";
 import { HomeProductsSection } from "@/components/HomeProductsSection";
+import { HeroScroll } from "@/components/hero/HeroScroll";
+import { StaticHero } from "@/components/hero/StaticHero";
+import { HomeServicesSection } from "@/components/HomeServicesSection";
 import {
-  HeroEntrance,
-  HeroMediaScale,
   GoldRule,
   StaggerGrid,
   StaggerItem,
   AnimatedNumber,
   Reveal,
 } from "@/components/MotionPrimitives";
+import { AnimatedWords, WipeReveal } from "@/components/TextFx";
+import { SteelTicker } from "@/components/SteelTicker";
 
 export const metadata: Metadata = {
   title: "SHREE STEELS | Your Trusted Partner in Steel Trading",
@@ -56,73 +59,7 @@ export default function HomePage() {
   return (
     <>
       {/* B. HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#071B35] text-white">
-        <HeroMediaScale className="absolute inset-0">
-          <Image
-            src="/images/hero-steel-warehouse.jpg"
-            alt="Industrial steel coils and heavy steel plates in Shree Steels warehouse"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071B35]/95 via-[#071B35]/85 to-[#071B35]/65" />
-        </HeroMediaScale>
-
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-28">
-          <div className="max-w-3xl">
-            <HeroEntrance delay={0}>
-              <div className="mb-5 inline-flex items-center gap-3">
-                <span className="h-0.5 w-10 bg-[#D9A52E]" />
-                <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#D9A52E]">
-                  {COMPANY.heroLabel}
-                </span>
-              </div>
-            </HeroEntrance>
-
-            <HeroEntrance delay={0.08}>
-              <h1 className="font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                {COMPANY.heroHeadline}
-              </h1>
-            </HeroEntrance>
-
-            <HeroEntrance delay={0.14}>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#E2E8F0] sm:text-lg">
-                {COMPANY.heroDescription}
-              </p>
-            </HeroEntrance>
-
-            <HeroEntrance delay={0.2}>
-              <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <Link
-                  href="/products"
-                  className="inline-flex items-center justify-center gap-2.5 bg-[#D9A52E] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[#071B35] shadow-lg transition-colors hover:bg-[#C29122]"
-                >
-                  <span>Explore Our Products</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2.5 border border-white/40 bg-white/5 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-colors hover:border-[#D9A52E] hover:bg-white/10"
-                >
-                  <span>Get a Quote</span>
-                </Link>
-              </div>
-            </HeroEntrance>
-
-            <HeroEntrance delay={0.26}>
-              <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-xs font-semibold uppercase tracking-wider text-[#AEB8C4]">
-                <span className="inline-flex items-center gap-2 text-white">
-                  <ShieldCheck className="h-4 w-4 text-[#D9A52E]" />
-                  {COMPANY.certification} Certified
-                </span>
-                <span>{COMPANY.experienceText}</span>
-                <span>Neelambur, Coimbatore</span>
-              </div>
-            </HeroEntrance>
-          </div>
-        </div>
-      </section>
+      <HeroScroll fallback={<StaticHero />} />
 
       {/* D. BUSINESS HIGHLIGHTS STRIP */}
       <section className="border-b border-[#AEB8C4]/30 bg-[#0B2343] text-white">
@@ -151,6 +88,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <SteelTicker />
+
       {/* C. COMPANY INTRODUCTION */}
       <section className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -163,9 +102,7 @@ export default function HomePage() {
                     About Shree Steels
                   </span>
                 </div>
-                <h2 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-[#071B35] sm:text-4xl">
-                  Building Stronger Foundations Through Quality Steel
-                </h2>
+                <AnimatedWords className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-[#071B35] sm:text-4xl" text="Building Stronger Foundations Through Quality Steel" />
                 <p className="mt-6 text-base leading-relaxed text-[#4A5A6D]">
                   Shree Steels is an established steel trading company based in
                   Neelambur, Coimbatore, Tamil Nadu. With 11 years of industry
@@ -212,15 +149,17 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <Reveal delay={0.1}>
                 <div className="relative">
-                  <div className="relative aspect-[4/3] overflow-hidden border border-[#AEB8C4]/40 shadow-xl">
-                    <Image
-                      src="/images/about-warehouse.jpg"
-                      alt="Shree Steels industrial steel warehouse and distribution environment"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
+                  <WipeReveal>
+                    <div className="relative aspect-[4/3] overflow-hidden border border-[#AEB8C4]/40 shadow-xl">
+                      <Image
+                        src="/images/about-warehouse.jpg"
+                        alt="Shree Steels industrial steel warehouse and distribution environment"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </WipeReveal>
                   <div className="mt-4 border-l-4 border-[#D9A52E] bg-[#071B35] p-5 text-white shadow-lg sm:absolute sm:-bottom-6 sm:-left-6 sm:mt-0 sm:max-w-xs">
                     <div className="text-xs font-bold uppercase tracking-widest text-[#D9A52E]">
                       Coimbatore, Tamil Nadu
@@ -251,9 +190,7 @@ export default function HomePage() {
                 </span>
                 <span className="h-0.5 w-8 bg-[#D9A52E]" />
               </div>
-              <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#071B35] sm:text-4xl">
-                Why Choose Shree Steels?
-              </h2>
+              <AnimatedWords className="font-heading text-3xl font-extrabold tracking-tight text-[#071B35] sm:text-4xl" text="Why Choose Shree Steels?" />
               <p className="mt-3 text-base text-[#4A5A6D]">
                 Dependable steel sourcing backed by industry experience,
                 quality-focused processes, and responsive customer support.
@@ -266,7 +203,7 @@ export default function HomePage() {
               const Icon = ICON_MAP[item.iconName];
               return (
                 <StaggerItem key={item.title}>
-                  <div className="group flex h-full flex-col border border-[#AEB8C4]/40 bg-[#F5F7FA]/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A52E] hover:bg-white hover:shadow-md">
+                  <div className="fx-card group flex h-full flex-col border border-[#AEB8C4]/40 bg-[#F5F7FA]/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A52E] hover:bg-white hover:shadow-md">
                     <div className="flex h-11 w-11 items-center justify-center bg-[#071B35] text-[#D9A52E] transition-colors group-hover:bg-[#D9A52E] group-hover:text-[#071B35]">
                       <Icon className="h-5 w-5" />
                     </div>
@@ -296,31 +233,31 @@ export default function HomePage() {
                     What We Do
                   </span>
                 </div>
-                <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#071B35] sm:text-4xl">
-                  Comprehensive Steel Trading Solutions
-                </h2>
+                <AnimatedWords className="font-heading text-3xl font-extrabold tracking-tight text-[#071B35] sm:text-4xl" text="Comprehensive Steel Trading Solutions" />
                 <p className="mt-4 text-base leading-relaxed text-[#4A5A6D]">
                   From standard commercial grades to specialized industrial
                   specifications, we align material sourcing with your
                   operational requirements.
                 </p>
 
-                <div className="relative mt-8 aspect-[4/3] overflow-hidden border border-[#AEB8C4]/40 shadow-md">
-                  <Image
-                    src="/images/steel-plates.jpg"
-                    alt="Industrial steel plates stacked for domestic and export supply"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
-                  />
-                </div>
+                <WipeReveal>
+                  <div className="relative mt-8 aspect-[4/3] overflow-hidden border border-[#AEB8C4]/40 shadow-md">
+                    <Image
+                      src="/images/steel-plates.jpg"
+                      alt="Industrial steel plates stacked for domestic and export supply"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </WipeReveal>
               </Reveal>
             </div>
 
             <div className="space-y-4 lg:col-span-7">
               {BUSINESS_ACTIVITIES.map((activity, idx) => (
                 <Reveal key={activity.title} delay={idx * 0.05}>
-                  <div className="flex items-start gap-4 border border-[#AEB8C4]/40 bg-white p-6 transition-colors hover:border-[#D9A52E]">
+                  <div className="fx-card flex items-start gap-4 border border-[#AEB8C4]/40 bg-white p-6 transition-colors hover:border-[#D9A52E]">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#071B35] font-heading text-xs font-extrabold text-[#D9A52E]">
                       0{idx + 1}
                     </div>
@@ -340,6 +277,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* E2. SERVICES */}
+      <HomeServicesSection />
+
       {/* H. IMPORT & EXPORT SECTION */}
       <section className="relative overflow-hidden bg-[#071B35] py-20 text-white lg:py-24">
         {/* Subtle decorative world map / grid accent */}
@@ -357,12 +297,14 @@ export default function HomePage() {
               stroke="#D9A52E"
               strokeWidth="1.5"
               strokeDasharray="6 6"
+              className="fx-route"
             />
             <path
               d="M80 340 Q 340 260, 610 350 T 1080 310"
               stroke="#AEB8C4"
               strokeWidth="1"
               strokeDasharray="4 6"
+              className="fx-route"
             />
             <circle cx="520" cy="190" r="5" fill="#D9A52E" />
             <circle cx="610" cy="350" r="5" fill="#D9A52E" />
@@ -374,15 +316,17 @@ export default function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <Reveal>
-                <div className="relative aspect-[16/10] overflow-hidden border border-white/20 shadow-2xl">
-                  <Image
-                    src="/images/import-export-port.jpg"
-                    alt="Cargo ship and container port terminal for steel import and export"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
+                <WipeReveal>
+                  <div className="relative aspect-[16/10] overflow-hidden border border-white/20 shadow-2xl">
+                    <Image
+                      src="/images/import-export-port.jpg"
+                      alt="Cargo ship and container port terminal for steel import and export"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </WipeReveal>
               </Reveal>
             </div>
 
@@ -394,9 +338,7 @@ export default function HomePage() {
                     Import &amp; Export
                   </span>
                 </div>
-                <h2 className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                  Connecting Steel Markets Beyond Borders
-                </h2>
+                <AnimatedWords className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl" text="Connecting Steel Markets Beyond Borders" />
                 <p className="mt-5 text-base leading-relaxed text-[#E2E8F0]">
                   We are actively engaged in importing and exporting
                   high-quality steel products to meet diverse business and
@@ -425,7 +367,7 @@ export default function HomePage() {
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2.5 bg-[#D9A52E] px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-[#071B35] transition-colors hover:bg-[#C29122]"
+                    className="fx-shine inline-flex items-center gap-2.5 bg-[#D9A52E] px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-[#071B35] transition-colors hover:bg-[#C29122]"
                   >
                     <span>Discuss Your Requirements</span>
                     <ArrowRight className="h-4 w-4" />
@@ -451,9 +393,7 @@ export default function HomePage() {
               <div className="flex h-full flex-col border-t-4 border-[#D9A52E] bg-[#071B35] p-8 text-white shadow-lg sm:p-10">
                 <div className="flex items-center gap-3">
                   <Compass className="h-6 w-6 text-[#D9A52E]" />
-                  <h2 className="font-heading text-xl font-extrabold uppercase tracking-wider">
-                    Our Vision
-                  </h2>
+                  <AnimatedWords className="font-heading text-xl font-extrabold uppercase tracking-wider" text="Our Vision" />
                 </div>
                 <p className="mt-5 text-base leading-relaxed text-[#E2E8F0]">
                   {COMPANY.vision}
@@ -465,9 +405,7 @@ export default function HomePage() {
               <div className="flex h-full flex-col border-t-4 border-[#071B35] bg-[#F5F7FA] p-8 text-[#172638] shadow-sm sm:p-10">
                 <div className="flex items-center gap-3">
                   <Target className="h-6 w-6 text-[#D9A52E]" />
-                  <h2 className="font-heading text-xl font-extrabold uppercase tracking-wider text-[#071B35]">
-                    Our Mission
-                  </h2>
+                  <AnimatedWords className="font-heading text-xl font-extrabold uppercase tracking-wider text-[#071B35]" text="Our Mission" />
                 </div>
                 <p className="mt-5 text-base leading-relaxed text-[#4A5A6D]">
                   {COMPANY.mission}
@@ -494,9 +432,7 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
           <Reveal>
             <span className="inline-block h-0.5 w-14 bg-[#D9A52E]" />
-            <h2 className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Looking for the Right Steel Material?
-            </h2>
+            <AnimatedWords className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl" text="Looking for the Right Steel Material?" />
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#E2E8F0]">
               Connect with our team to discuss your steel requirements and
               discover suitable sourcing solutions.
@@ -504,7 +440,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-[#D9A52E] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[#071B35] transition-colors hover:bg-[#C29122]"
+                className="fx-shine inline-flex items-center justify-center gap-2 bg-[#D9A52E] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[#071B35] transition-colors hover:bg-[#C29122]"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="h-4 w-4" />

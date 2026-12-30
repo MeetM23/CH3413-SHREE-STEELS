@@ -3,7 +3,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Check, ArrowRight, Layers, ShieldCheck } from "lucide-react";
-import { PRODUCT_CATEGORIES, COMPANY } from "@/lib/company";
+import {
+  PRODUCT_CATEGORIES,
+  TYPES_BY_CATEGORY,
+  COMPANY,
+} from "@/lib/company";
 import { EnquiryModal } from "./EnquiryModal";
 import { Reveal, ParallaxLayer } from "./MotionPrimitives";
 import { PlateTypeCards } from "./PlateTypeCards";
@@ -85,6 +89,7 @@ export function ProductsCatalogue() {
                           alt={product.imageAlt}
                           fill
                           quality={90}
+                          loading={index === 0 ? "eager" : "lazy"}
                           sizes="(max-width: 1024px) 100vw, 480px"
                           className="object-cover"
                         />
@@ -136,8 +141,8 @@ export function ProductsCatalogue() {
                   {[
                     { value: String(product.types.length), label: "Product Types" },
                     {
-                      value: product.grades ? String(product.grades.length) : "Multiple",
-                      label: product.grades ? "Standard Grades" : "Grades Available",
+                      value: product.grades?.length ? String(product.grades.length) : "Multiple",
+                      label: product.grades?.length ? "Standard Grades" : "Grades Available",
                     },
                     { value: "ISO", label: "9001:2015 Certified", gold: true },
                     { value: "Custom", label: "Sourcing on Request" },
@@ -166,24 +171,10 @@ export function ProductsCatalogue() {
                     <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#071B35]">
                       Available Types
                     </h3>
-                    {product.id === "steel-plates" ? (
-                      <PlateTypeCards onEnquire={(type) => handleEnquiry(product.name, type)} />
-                    ) : (
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {product.types.map((type) => (
-                          <button
-                            key={type}
-                            type="button"
-                            onClick={() => handleEnquiry(product.name, type)}
-                            title={`Request enquiry for ${type}`}
-                            className="inline-flex items-center gap-1.5 border border-[#AEB8C4]/60 bg-white px-3 py-2 text-xs font-semibold text-[#071B35] transition-colors hover:border-[#D9A52E] hover:bg-[#071B35] hover:text-white"
-                          >
-                            <Check className="h-3.5 w-3.5 text-[#D9A52E]" />
-                            <span>{type}</span>
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                    <PlateTypeCards
+                      items={TYPES_BY_CATEGORY[product.id]}
+                      onEnquire={(type) => handleEnquiry(product.name, type)}
+                    />
                   </div>
 
                   <div>
@@ -201,38 +192,8 @@ export function ProductsCatalogue() {
                       ))}
                     </ul>
                   </div>
-
-                  {product.grades && (
-                    <div>
-                      <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#071B35]">
-                        Grades &amp; Specifications Available
-                      </h3>
-                      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                        {product.grades.map((grade) => (
-                          <button
-                            key={grade.name}
-                            type="button"
-                            onClick={() => handleEnquiry(product.name, grade.name)}
-                            title={`Request enquiry for ${grade.name}`}
-                            className="fx-card border border-[#AEB8C4]/40 bg-[#F5F7FA] p-4 text-left transition-colors hover:border-[#D9A52E]"
-                          >
-                            <span className="inline-block bg-[#071B35] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#D9A52E]">
-                              {grade.standard}
-                            </span>
-                            <div className="mt-2 font-heading text-sm font-bold text-[#071B35]">
-                              {grade.name}
-                            </div>
-                            <p className="mt-1.5 text-xs leading-relaxed text-[#4A5A6D]">
-                              {grade.description}
-                            </p>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
                   <p className="border-t border-[#AEB8C4]/30 pt-5 text-xs text-[#4A5A6D]">
-                    Click any type or grade above to pre-fill your enquiry.
+                    Open any type to see its grades and send an enquiry.
                   </p>
                 </div>
               </article>

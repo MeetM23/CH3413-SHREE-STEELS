@@ -6,7 +6,7 @@ import { ProductsCatalogue } from "@/components/ProductsCatalogue";
 import { AnimatedWords } from "@/components/TextFx";
 
 export const metadata: Metadata = {
-  title: "Steel Products | Plates, Coils & Round Bars",
+  title: "Steel Products | Plates, Coils, Round Bars & Structural Steel",
   description:
     "Explore Shree Steels product range: Mild Steel, High Tensile, Wear & Abrasion Resistant, Alloy, Boiler Quality, Chequered & Carbon Steel Plates, HR/CR Coils, and Steel Round Bars.",
   alternates: {
@@ -20,7 +20,7 @@ export default function ProductsPage() {
       <PageHeader
         label="Product Catalogue"
         title="Industrial Steel Product Range"
-        subtitle="Comprehensive steel plates, steel coils, and steel round bars in varied grades, specifications, thicknesses, and sizes for industrial applications."
+        subtitle="Comprehensive steel plates, coils, round bars and structural sections in varied grades, specifications, thicknesses, and sizes for industrial applications."
         breadcrumb="Products"
       />
 

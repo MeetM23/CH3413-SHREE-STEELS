@@ -43,7 +43,7 @@ export function HomeProductsSection() {
             </div>
           </Reveal>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-3">
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {PRODUCT_CATEGORIES.map((product, idx) => (
               <Reveal key={product.id} delay={idx * 0.08}>
                 <article className="fx-card group flex h-full flex-col border border-[#AEB8C4]/40 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A52E] hover:shadow-xl">

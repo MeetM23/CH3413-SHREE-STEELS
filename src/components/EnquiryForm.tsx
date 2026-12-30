@@ -375,8 +375,8 @@ export function EnquiryForm({
                 {selectedCategoryObj.grades && (
                   <optgroup label="Grades & Specifications">
                     {selectedCategoryObj.grades.map((g) => (
-                      <option key={g.name} value={g.name}>
-                        {g.name}
+                      <option key={g} value={g}>
+                        {g}
                       </option>
                     ))}
                   </optgroup>

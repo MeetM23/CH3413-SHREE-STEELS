@@ -9,7 +9,7 @@ export function Footer() {
       {/* Compact, Executive Mobile Footer */}
       <div className="mx-auto max-w-7xl px-4 py-8 md:hidden">
         {/* Brand + ISO Badge */}
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
           <BrandLogo variant="light" showTagline={true} />
           <div className="inline-flex shrink-0 items-center gap-1.5 border border-[#D9A52E]/50 bg-[#0B2343] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#D9A52E]">
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -39,24 +39,6 @@ export function Footer() {
         <div className="mt-6 grid grid-cols-2 gap-6 border-t border-white/10 pt-5">
           <div>
             <h3 className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9A52E]">
-              Our Services
-            </h3>
-            <ul className="mt-2.5 space-y-2 text-xs font-medium text-[#E2E8F0]">
-              {SERVICES.map((service) => (
-                <li key={service.id}>
-                  <Link
-                    href={`/services#${service.slug}`}
-                    className="inline-block transition-colors hover:text-[#D9A52E]"
-                  >
-                    {service.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9A52E]">
               Products
             </h3>
             <ul className="mt-2.5 space-y-2 text-xs font-medium text-[#E2E8F0]">
@@ -68,6 +50,24 @@ export function Footer() {
                   >
                     <span>{product.name}</span>
                     <ArrowUpRight className="h-3 w-3 text-[#D9A52E]/80" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9A52E]">
+              Our Services
+            </h3>
+            <ul className="mt-2.5 space-y-2 text-xs font-medium text-[#E2E8F0]">
+              {SERVICES.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    href={`/services#${service.slug}`}
+                    className="inline-block transition-colors hover:text-[#D9A52E]"
+                  >
+                    {service.name}
                   </Link>
                 </li>
               ))}
@@ -103,27 +103,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Our Services */}
-          <div>
-            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
-              Our Services
-            </h3>
-            <div className="mt-2 h-0.5 w-10 bg-[#D9A52E]" />
-            <ul className="mt-5 space-y-2.5 text-sm">
-              {SERVICES.map((service) => (
-                <li key={service.id}>
-                  <Link
-                    href={`/services#${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-[#AEB8C4] transition-colors hover:text-[#D9A52E]"
-                  >
-                    <span>{service.name}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: Our Products */}
+          {/* Column 2: Our Products */}
           <div>
             <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
               Our Products
@@ -147,6 +127,26 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Column 3: Our Services */}
+          <div>
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
+              Our Services
+            </h3>
+            <div className="mt-2 h-0.5 w-10 bg-[#D9A52E]" />
+            <ul className="mt-5 space-y-2.5 text-sm">
+              {SERVICES.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    href={`/services#${service.slug}`}
+                    className="inline-flex items-center gap-1.5 text-[#AEB8C4] transition-colors hover:text-[#D9A52E]"
+                  >
+                    <span>{service.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Column 4: Contact Information */}
           <div>
             <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
@@ -160,17 +160,36 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A52E]" />
-                <div className="flex flex-col space-y-1">
-                  {COMPANY.phones.map((phone) => (
-                    <a
-                      key={phone.raw}
-                      href={phone.href}
-                      className="transition-colors hover:text-[#D9A52E]"
-                    >
-                      {phone.display}
-                    </a>
-                  ))}
-                </div>
+                <a
+                  href={COMPANY.phones[0].href}
+                  className="transition-colors hover:text-[#D9A52E]"
+                >
+                  {COMPANY.phones[0].display}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A52E]"
+                >
+                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                  <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                </svg>
+                <a
+                  href={`https://wa.me/${COMPANY.phones[1].raw}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`WhatsApp ${COMPANY.phones[1].display}`}
+                  className="transition-colors hover:text-[#D9A52E]"
+                >
+                  {COMPANY.phones[1].display}
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A52E]" />

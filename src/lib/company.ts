@@ -10,13 +10,8 @@ export interface ProductCategory {
   applications: string[];
   specificationsLabel: string;
   specificationPlaceholder: string;
-  grades?: SteelGrade[];
-}
-
-export interface SteelGrade {
-  name: string;
-  standard: string;
-  description: string;
+  /** every grade offered across the category's types */
+  grades?: string[];
 }
 
 export const COMPANY = {
@@ -74,9 +69,9 @@ export const HIGHLIGHTS = [
     detail: "Committed to consistent quality-focused processes",
   },
   {
-    value: "3 Core Lines",
+    value: "4 Core Lines",
     label: "Wide Product Range",
-    detail: "Steel Plates, Steel Coils & Steel Round Bars",
+    detail: "Plates, Coils, Round Bars & Structural Steel",
   },
   {
     value: "Import & Export",
@@ -85,7 +80,7 @@ export const HIGHLIGHTS = [
   },
 ] as const;
 
-export const PRODUCT_CATEGORIES: ProductCategory[] = [
+const CATEGORIES: ProductCategory[] = [
   {
     id: "steel-plates",
     slug: "steel-plates",
@@ -112,56 +107,6 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Industrial flooring, walkways, and platforms (Chequered Plates)",
       "Mining, earthmoving, and high-wear machinery components",
     ],
-    grades: [
-      {
-        name: "IS 2062 E350A",
-        standard: "IS 2062",
-        description:
-          "Higher strength Indian structural grade, 350 MPa minimum yield, for general structural and fabrication use.",
-      },
-      {
-        name: "IS 2062 E350BR",
-        standard: "IS 2062",
-        description:
-          "E350 strength with good weldability, suited to general structural applications and welded construction.",
-      },
-      {
-        name: "IS 2062 E350C",
-        standard: "IS 2062",
-        description:
-          "E350 grade in the C quality, a common choice for structural work where tougher material is preferred.",
-      },
-      {
-        name: "IS 2062 E350",
-        standard: "IS 2062",
-        description:
-          "350 MPa minimum yield plate, commonly used in general structural applications across India.",
-      },
-      {
-        name: "EN 10025 S355JR",
-        standard: "EN 10025-2",
-        description:
-          "European structural steel with high strength and excellent weldability, impact tested at +20°C.",
-      },
-      {
-        name: "S355J0+N",
-        standard: "EN 10025-2",
-        description:
-          "S355 series plate supplied normalized, impact tested at 0°C, for demanding structural applications.",
-      },
-      {
-        name: "S355J2+N",
-        standard: "EN 10025-2",
-        description:
-          "High tensile structural plate supplied normalized, impact tested at -20°C, for heavy structural use.",
-      },
-      {
-        name: "SA 572 Gr 50",
-        standard: "ASTM A572",
-        description:
-          "High strength low alloy plate to ASTM A572 Grade 50, used in construction and heavy engineering.",
-      },
-    ],
     specificationsLabel: "Required Thickness & Dimensions",
     specificationPlaceholder: "e.g., 10mm x 1500mm x 6000mm",
   },
@@ -175,7 +120,12 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     image: "/images/steel-coils.jpg",
     imageAlt:
       "Hot rolled and cold rolled industrial steel coils stored in a steel distribution warehouse",
-    types: ["Hot Rolled (HR) Coils", "Cold Rolled (CR) Coils"],
+    types: [
+      "Hot Rolled (HR) Coils",
+      "Cold Rolled (CR) Coils",
+      "HRPO (Pickled & Oiled) Coils",
+      "GI / GP Coils",
+    ],
     applications: [
       "Sheet metal forming, stamping, and press components",
       "Precision engineering and industrial fabrication",
@@ -199,6 +149,9 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Alloy Steel Round Bars",
       "Carbon Steel Round Bars",
       "Special Steel Round Bars",
+      "Bearing Steel Round Bars",
+      "Case-Hardening Steel Round Bars",
+      "Forging Grade Round Bars",
     ],
     applications: [
       "Machined shafts, axles, gears, and fasteners",
@@ -209,9 +162,34 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     specificationsLabel: "Required Diameter & Length",
     specificationPlaceholder: "e.g., 50mm diameter, standard 6m length",
   },
+  {
+    id: "structural-steel",
+    slug: "structural-steel",
+    name: "Structural Steel",
+    shortTitle: "STRUCTURAL STEEL",
+    description:
+      "Hot rolled structural steel sections including angles, channels and beams.",
+    image: "/images/structural/beams.webp",
+    imageAlt: "Structural steel beams, channels and angles",
+    types: ["MS Angles", "MS Channels", "MS Beams"],
+    applications: [
+      "Building and bridge construction",
+      "Industrial structures and sheds",
+      "Transmission towers and frames",
+      "General fabrication and engineering",
+    ],
+    specificationsLabel: "Required Section Size & Length",
+    specificationPlaceholder: "e.g., ISMB 200, 12m length",
+  },
 ];
 
+export interface GradeGroup {
+  standard: string;
+  items: string[];
+}
+
 export interface PlateType {
+  grades?: GradeGroup[];
   name: string;
   image: string;
   summary: string;
@@ -219,9 +197,168 @@ export interface PlateType {
   uses: string[];
 }
 
+export const COIL_TYPES: PlateType[] = [
+  {
+    name: "Hot Rolled (HR) Coils",
+    grades: [{"standard":"IS 2062","items":["E250A","E250BR","E250B0","E250C"]},{"standard":"ASTM","items":["A36"]}],
+    image: "/images/coils/hr-coils-photo.webp",
+    summary:
+      "Hot rolled steel coils for structural fabrication, pipe manufacturing and general engineering.",
+    details:
+      "Hot Rolled (HR) Coils are rolled at high temperatures for strong formability and weldability. They are widely used as feedstock for slitting, cut-to-length sheets, tubes and structural sections.",
+    uses: [
+      "Pipe, tube and hollow section manufacturing",
+      "Structural fabrication and base frames",
+      "Cut-to-length sheets and heavy pressings",
+    ],
+  },
+  {
+    name: "Cold Rolled (CR) Coils",
+    grades: [{"standard":"ASTM A1008","items":["CS","DS","DDS","EDDS"]}],
+    image: "/images/coils/cr-coils-photo.webp",
+    summary:
+      "Precision cold rolled coils with smooth surface finish and tight thickness tolerances.",
+    details:
+      "Cold Rolled (CR) Coils undergo additional rolling at room temperature to achieve tighter dimensional control, higher surface smoothness and consistent formability for precision forming.",
+    uses: [
+      "Sheet metal stamping and press components",
+      "Electrical panels, cabinets and enclosures",
+      "Precision engineering and automotive parts",
+    ],
+  },
+  {
+    name: "HRPO (Pickled & Oiled) Coils",
+    image: "/images/coils/hrpo-coils-photo.webp",
+    summary:
+      "Scale-free pickled and oiled hot rolled coils ready for clean forming, laser cutting and painting.",
+    details:
+      "HRPO Coils are acid-pickled to remove hot-rolled mill scale and lightly oiled to prevent surface rusting. They offer a clean surface for laser cutting, bending and direct coating.",
+    uses: [
+      "Laser-cut brackets and precision formed parts",
+      "Welded assemblies and machinery housings",
+      "Applications requiring clean, scale-free surfaces",
+    ],
+  },
+  {
+    name: "GI / GP Coils",
+    image: "/images/coils/gi-coils-photo.webp",
+    summary:
+      "Galvanized (GI / GP) zinc-coated steel coils offering dependable corrosion protection.",
+    details:
+      "GI / GP Coils feature a protective zinc coating that shields the base steel from moisture and atmospheric corrosion, making them ideal for long-life fabrication and ducting.",
+    uses: [
+      "HVAC ducting, cladding and roofing profiles",
+      "Cable trays, racking and industrial enclosures",
+      "General fabrication requiring corrosion resistance",
+    ],
+  },
+];
+
+export const ROUND_BAR_TYPES: PlateType[] = [
+  {
+    name: "Alloy Steel Round Bars",
+    grades: [{"standard":"Alloy steel","items":["AISI 4140","EN19 / 709M40"]}],
+    image: "/images/bars/alloy-round-bars-photo.webp",
+    summary:
+      "High-strength alloy steel bars engineered for demanding mechanical, shaft and gear applications.",
+    details:
+      "Alloy Steel Round Bars are alloyed with elements such as chromium, molybdenum or nickel to improve hardenability, toughness and wear resistance under heavy mechanical loads.",
+    uses: [
+      "Machined shafts, axles and spindles",
+      "Gears, pinions and power transmission parts",
+      "High-tensile fasteners and forged components",
+    ],
+  },
+  {
+    name: "Carbon Steel Round Bars",
+    grades: [{"standard":"Carbon steel","items":["C45","C55","EN8","EN9","S355J2"]}],
+    image: "/images/bars/carbon-round-bars-photo.webp",
+    summary:
+      "Versatile carbon steel round bars for machining, forging and general engineering work.",
+    details:
+      "Carbon Steel Round Bars provide a reliable balance of strength, machinability and cost-effectiveness across low, medium and high carbon grades for industrial manufacturing.",
+    uses: [
+      "General engineering shafts and pins",
+      "Forged industrial parts and flanges",
+      "Structural tie rods and machined bushings",
+    ],
+  },
+  {
+    name: "Special Steel Round Bars",
+    image: "/images/bars/special-round-bars-photo.webp",
+    summary:
+      "Precision and special grade round bars sourced for critical tolerances and heat-treated service.",
+    details:
+      "Special Steel Round Bars cover application-specific grades including bright, peeled and heat-treated bars suited to tight-tolerance CNC machining and high-stress industrial parts.",
+    uses: [
+      "CNC-turned precision engineering components",
+      "Hydraulic piston rods and heavy equipment pins",
+      "Tooling, die and high-wear mechanical parts",
+    ],
+  },
+  {
+    name: "Bearing Steel Round Bars",
+    image: "/images/bars/bearing-round-bars.webp",
+    summary: "High carbon chromium bars for bearings and other parts that must resist rolling wear.",
+    details: "Bearing steel is a high carbon chromium steel that can be hardened to resist wear and rolling contact fatigue.",
+    uses: [
+      "Bearing rings, rollers and balls",
+      "Wear parts and precision pins",
+      "Guide and spindle components"
+    ],
+    grades: [
+      {
+        standard: "Bearing steel",
+        items: [
+          "52100 / 100Cr6"
+        ]
+      }
+    ]
+  },
+  {
+    name: "Case-Hardening Steel Round Bars",
+    image: "/images/bars/case-hardening-round-bars.webp",
+    summary: "Bars that can be given a hard surface while keeping a tough core.",
+    details: "Case-hardening steels are low carbon alloy steels, carburised after machining to combine surface hardness with core toughness.",
+    uses: [
+      "Gears and pinions",
+      "Camshafts and pins",
+      "Transmission components"
+    ],
+    grades: [
+      {
+        standard: "Case-hardening steel",
+        items: [
+          "20MnCr5"
+        ]
+      }
+    ]
+  },
+  {
+    name: "Forging Grade Round Bars",
+    image: "/images/bars/forging-round-bars.webp",
+    summary: "Carbon steel for forged flanges, fittings and pressure components.",
+    details: "Forging and pressure component grade bars are supplied for parts that are forged and machined for piping and pressure service.",
+    uses: [
+      "Flanges and fittings",
+      "Valve bodies and parts",
+      "Forged pressure components"
+    ],
+    grades: [
+      {
+        standard: "ASTM",
+        items: [
+          "A105"
+        ]
+      }
+    ]
+  },
+];
+
 export const PLATE_TYPES: PlateType[] = [
   {
     name: "Mild Steel Plates",
+    grades: [{"standard":"IS 2062","items":["E250A","E250BR","E250B0","E250C"]},{"standard":"ASTM","items":["A36"]}],
     image: "/images/plates/mild-steel-photo.webp",
     summary: "Low carbon steel plates that are easy to cut, bend and weld for everyday fabrication.",
     details: "Mild steel plate is low carbon steel valued for its good weldability and formability. It is the usual choice where the job calls for dependable strength and easy workshop processing.",
@@ -233,9 +370,10 @@ export const PLATE_TYPES: PlateType[] = [
   },
   {
     name: "High Tensile Steel Plates",
+    grades: [{"standard":"EN 10025-2","items":["S355JR","S355J0","S355J2+N"]},{"standard":"EN 10025-3","items":["S355NL"]},{"standard":"IS 2062","items":["E350A","E350BR","E350B0","E350C"]},{"standard":"ASTM","items":["A572 Grade 50"]}],
     image: "/images/plates/high-tensile-photo.webp",
     summary: "Higher strength plates for structures that carry heavy loads without extra weight.",
-    details: "High tensile plates offer a higher yield strength than mild steel, so a lighter section can carry the same load. Grades such as E350, S355 and SA 572 Gr 50 are listed below.",
+    details: "High tensile plates offer a higher yield strength than mild steel, so a lighter section can carry the same load. See the available standards and grades below.",
     uses: [
       "Bridges, buildings and industrial sheds",
       "Cranes and material handling equipment",
@@ -244,6 +382,7 @@ export const PLATE_TYPES: PlateType[] = [
   },
   {
     name: "Wear Resistant Steel Plates",
+    grades: [{"standard":"QUARD","items":["400","500","550"]},{"standard":"JFE EVERHARD","items":["C400","C450","C500"]},{"standard":"ROCKSTAR","items":["400","500"]},{"standard":"ROCKHARD","items":["400","500"]},{"standard":"PERDUR","items":["400","500"]}],
     image: "/images/plates/wear-resistant-photo.webp",
     summary: "Hard surfaced plates that last longer where material constantly slides or strikes.",
     details: "Wear resistant plates are made harder than structural steel to slow down surface loss in demanding service, which helps reduce downtime and replacement.",
@@ -255,6 +394,7 @@ export const PLATE_TYPES: PlateType[] = [
   },
   {
     name: "Abrasion Resistant Steel Plates",
+    grades: [{"standard":"QUARD","items":["400","500","550"]},{"standard":"JFE EVERHARD","items":["C400","C450","C500"]},{"standard":"ROCKSTAR","items":["400","500"]},{"standard":"ROCKHARD","items":["400","500"]},{"standard":"PERDUR","items":["400","500"]}],
     image: "/images/plates/abrasion-resistant-photo.webp",
     summary: "Plates chosen to withstand scraping and impact from abrasive materials.",
     details: "Abrasion resistant plates are selected by hardness to suit the material and impact they will face. Share your application and we will help match the specification.",
@@ -266,6 +406,7 @@ export const PLATE_TYPES: PlateType[] = [
   },
   {
     name: "Alloy Steel Plates",
+    grades: [{"standard":"ASTM A387","items":["Gr 11 Class 1 / 2","Gr 12 Class 1 / 2","Gr 22 Class 1 / 2"]},{"standard":"EN 10028-2","items":["16Mo3"]}],
     image: "/images/plates/alloy-steel-photo.webp",
     summary: "Plates with added alloying elements for improved strength, toughness or heat resistance.",
     details: "Alloy steel plates contain elements such as chromium, molybdenum or nickel to improve mechanical properties for particular service conditions.",
@@ -277,6 +418,7 @@ export const PLATE_TYPES: PlateType[] = [
   },
   {
     name: "Boiler Quality Plates",
+    grades: [{"standard":"SA 516","items":["Gr 60","Gr 70","Gr 60/70 Dual"]},{"standard":"HIC / NACE","items":["SA 516 Gr 60","SA 516 Gr 70"]},{"standard":"IS 2041","items":["R220","R260"]},{"standard":"IS 2002","items":["As per specification"]},{"standard":"SA 537","items":["Class 1"]}],
     image: "/images/plates/boiler-quality-photo.webp",
     summary: "Plates for boilers and pressure vessels that work under heat and pressure.",
     details: "Boiler quality plates are produced for pressure service, where consistent properties at working temperature matter. Tell us the grade and test certificates you need.",
@@ -288,6 +430,7 @@ export const PLATE_TYPES: PlateType[] = [
   },
   {
     name: "Chequered Steel Plates",
+    grades: [{"standard":"IS","items":["3502"]}],
     image: "/images/plates/chequered-photo.webp",
     summary: "Raised pattern plates that give a firm, anti slip surface underfoot.",
     details: "Chequered plates carry a raised pattern rolled into one face to improve grip, while remaining easy to cut and weld into place.",
@@ -299,6 +442,7 @@ export const PLATE_TYPES: PlateType[] = [
   },
   {
     name: "Carbon Steel Plates",
+    grades: [{"standard":"Carbon steel","items":["C45","SAE 1050"]}],
     image: "/images/plates/carbon-steel-photo.webp",
     summary: "Strong, economical plates for engineering parts and general industry.",
     details: "Carbon steel plates get their strength mainly from carbon content. Different carbon levels suit different balances of hardness, machinability and weldability.",
@@ -309,6 +453,87 @@ export const PLATE_TYPES: PlateType[] = [
     ]
   }
 ];
+
+export const STRUCTURAL_TYPES: PlateType[] = [
+  {
+    name: "MS Angles",
+    image: "/images/structural/angles.webp",
+    summary: "L shaped sections for frames, towers, bracing and general fabrication.",
+    details: "MS angles are hot rolled L shaped structural sections used widely in building and bridge construction.",
+    uses: [
+      "Transmission towers and bracing",
+      "Frames and supports",
+      "General fabrication"
+    ],
+    grades: [
+      {
+        standard: "IS 2062",
+        items: [
+          "E250",
+          "E350"
+        ]
+      }
+    ]
+  },
+  {
+    name: "MS Channels",
+    image: "/images/structural/channels.webp",
+    summary: "U shaped sections for industrial structures, purlins and frames.",
+    details: "MS channels are hot rolled U shaped sections used in industrial structures, buildings and bridges.",
+    uses: [
+      "Industrial sheds and buildings",
+      "Vehicle and machine frames",
+      "Bridges and platforms"
+    ],
+    grades: [
+      {
+        standard: "IS 2062",
+        items: [
+          "E250",
+          "E350"
+        ]
+      }
+    ]
+  },
+  {
+    name: "MS Beams",
+    image: "/images/structural/beams.webp",
+    summary: "Sections designed to carry vertical loads and resist bending.",
+    details: "MS beams are structural sections that efficiently withstand vertical loads and bending forces.",
+    uses: [
+      "Building columns and floors",
+      "Crane girders and gantries",
+      "Infrastructure projects"
+    ],
+    grades: [
+      {
+        standard: "IS 2062",
+        items: [
+          "E250",
+          "E350"
+        ]
+      }
+    ]
+  }
+];
+
+export const TYPES_BY_CATEGORY: Record<string, PlateType[]> = {
+  "steel-plates": PLATE_TYPES,
+  "steel-coils": COIL_TYPES,
+  "steel-round-bars": ROUND_BAR_TYPES,
+  "structural-steel": STRUCTURAL_TYPES,
+};
+
+export const PRODUCT_CATEGORIES: ProductCategory[] = CATEGORIES.map((category) => ({
+  ...category,
+  grades: [
+    ...new Set(
+      TYPES_BY_CATEGORY[category.id].flatMap((type) =>
+        (type.grades ?? []).flatMap((group) => group.items.map((item) => `${group.standard} ${item}`))
+      )
+    ),
+  ],
+}));
 
 export const WHY_CHOOSE_US = [
   {

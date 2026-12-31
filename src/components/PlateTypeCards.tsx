@@ -105,7 +105,7 @@ export function PlateTypeCards({
                 </h4>
                 <dl className="mt-2 space-y-1.5">
                   {active.grades.map((group) => (
-                    <div key={group.standard} className="grid grid-cols-[5.5rem_1fr] items-start gap-2 sm:grid-cols-[7rem_1fr]">
+                    <div key={`${group.standard} ${group.items[0]}`} className="grid grid-cols-[5.5rem_1fr] items-start gap-2 sm:grid-cols-[7rem_1fr]">
                       <dt className="pt-1 text-[10px] font-bold uppercase leading-tight tracking-wider text-[#4A5A6D] sm:text-[11px]">
                         {group.standard}
                       </dt>

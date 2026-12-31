@@ -31,7 +31,7 @@ export const COMPANY = {
     { display: "+91 98652 81767", href: "tel:+919865281767", raw: "919865281767" },
     { display: "+91 80720 46887", href: "tel:+918072046887", raw: "918072046887" },
   ],
-  whatsappUrl: "https://wa.me/919865281767",
+  whatsappUrl: "https://wa.me/918072046887",
   email: "shreesteelscbe62@gmail.com",
   emailHref: "mailto:shreesteelscbe62@gmail.com",
   experienceYears: "11 Years",
@@ -169,7 +169,7 @@ const CATEGORIES: ProductCategory[] = [
     shortTitle: "STRUCTURAL STEEL",
     description:
       "Hot rolled structural steel sections including angles, channels and beams.",
-    image: "/images/structural/beams.webp",
+    image: "/images/structural/beams-photo.webp",
     imageAlt: "Structural steel beams, channels and angles",
     types: ["MS Angles", "MS Channels", "MS Beams"],
     applications: [
@@ -200,7 +200,7 @@ export interface PlateType {
 export const COIL_TYPES: PlateType[] = [
   {
     name: "Hot Rolled (HR) Coils",
-    grades: [{"standard":"IS 2062","items":["E250A","E250BR","E250B0","E250C"]},{"standard":"ASTM","items":["A36"]}],
+    grades: [{"standard":"IS 2062","items":["E250A","E250BR","E250B0","E250C"]},{"standard":"IS 2062","items":["E350A","E350BR","E350B0","E350C"]},{"standard":"IS 2062","items":["E410BR","E450BR"]},{"standard":"ASTM","items":["A36"]}],
     image: "/images/coils/hr-coils-photo.webp",
     summary:
       "Hot rolled steel coils for structural fabrication, pipe manufacturing and general engineering.",
@@ -228,6 +228,7 @@ export const COIL_TYPES: PlateType[] = [
   },
   {
     name: "HRPO (Pickled & Oiled) Coils",
+    grades: [{"standard":"IS 1079","items":["HR0","HR1","HR2","HR3","HR4","HR5"]},{"standard":"IS 5986","items":["355","420"]}],
     image: "/images/coils/hrpo-coils-photo.webp",
     summary:
       "Scale-free pickled and oiled hot rolled coils ready for clean forming, laser cutting and painting.",
@@ -241,6 +242,7 @@ export const COIL_TYPES: PlateType[] = [
   },
   {
     name: "GI / GP Coils",
+    grades: [{"standard":"IS 277","items":["Z70/80","Z120","Z180","Z275"]}],
     image: "/images/coils/gi-coils-photo.webp",
     summary:
       "Galvanized (GI / GP) zinc-coated steel coils offering dependable corrosion protection.",
@@ -329,7 +331,9 @@ export const ROUND_BAR_TYPES: PlateType[] = [
       {
         standard: "Case-hardening steel",
         items: [
-          "20MnCr5"
+          "20MnCr5",
+          "16MnCr5",
+          "EN353"
         ]
       }
     ]
@@ -394,7 +398,7 @@ export const PLATE_TYPES: PlateType[] = [
   },
   {
     name: "Abrasion Resistant Steel Plates",
-    grades: [{"standard":"QUARD","items":["400","500","550"]},{"standard":"JFE EVERHARD","items":["C400","C450","C500"]},{"standard":"ROCKSTAR","items":["400","500"]},{"standard":"ROCKHARD","items":["400","500"]},{"standard":"PERDUR","items":["400","500"]}],
+    grades: [{"standard":"AR","items":["400","450","500","600"]},{"standard":"JFE EH","items":["C400","C450","C500"]}],
     image: "/images/plates/abrasion-resistant-photo.webp",
     summary: "Plates chosen to withstand scraping and impact from abrasive materials.",
     details: "Abrasion resistant plates are selected by hardness to suit the material and impact they will face. Share your application and we will help match the specification.",
@@ -497,7 +501,7 @@ export const STRUCTURAL_TYPES: PlateType[] = [
   },
   {
     name: "MS Beams",
-    image: "/images/structural/beams.webp",
+    image: "/images/structural/beams-photo.webp",
     summary: "Sections designed to carry vertical loads and resist bending.",
     details: "MS beams are structural sections that efficiently withstand vertical loads and bending forces.",
     uses: [
@@ -622,7 +626,7 @@ export interface Service {
   description: string;
   image: string;
   imageAlt: string;
-  iconName: "Scissors" | "Truck" | "AudioWaveform" | "ClipboardList" | "FlaskConical";
+  iconName: "Scissors" | "Truck" | "AudioWaveform" | "ClipboardList" | "FlaskConical" | "PackageCheck";
   offerings: string[];
 }
 
@@ -639,6 +643,7 @@ export const SERVICES: Service[] = [
     imageAlt: "CNC plasma cutting thick steel plates in a steel service center",
     iconName: "Scissors",
     offerings: [
+      "Laser cutting, gas cutting, profile cutting, trolley cutting and rod cutting",
       "Plate cutting to required sizes and shapes",
       "Coil slitting and cut-to-length processing",
       "Round bar cutting to specified lengths",
@@ -720,6 +725,25 @@ export const SERVICES: Service[] = [
       "Impact and hardness testing as required",
       "Verification of mill test certificates against actual material",
       "Test reports for your quality and audit documentation",
+    ],
+  },
+  {
+    id: "packaging-support",
+    slug: "packaging-support",
+    name: "Packaging Support",
+    summary:
+      "Wooden pallet packing available for safe handling and transport.",
+    description:
+      "Steel plates, coils and bars are bundled and strapped onto wooden pallets before dispatch, so material stays protected and easy to handle through loading, transit and unloading at your site.",
+    image: "/images/services/pallet-packing-warehouse.webp",
+    imageAlt: "Steel plate bundles strapped and wrapped on wooden pallets in a warehouse",
+    iconName: "PackageCheck",
+    offerings: [
+      "Wooden pallet packing for plates, coils and round bars",
+      "Bundling and strapping for stable, secure loads",
+      "Protective wrapping against moisture and handling damage",
+      "Pallet sizing suited to your shipment and transport mode",
+      "Available on request alongside standard dispatch",
     ],
   },
 ];

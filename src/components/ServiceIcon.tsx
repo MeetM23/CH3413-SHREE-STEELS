@@ -4,6 +4,7 @@ import {
   AudioWaveform,
   ClipboardList,
   FlaskConical,
+  PackageCheck,
   type LucideProps,
 } from "lucide-react";
 import type { Service } from "@/lib/company";
@@ -14,6 +15,7 @@ const ICONS = {
   AudioWaveform,
   ClipboardList,
   FlaskConical,
+  PackageCheck,
 } as const;
 
 export function ServiceIcon({

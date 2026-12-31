@@ -159,15 +159,6 @@ export function Footer() {
                 <span className="leading-relaxed">{COMPANY.address}</span>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A52E]" />
-                <a
-                  href={COMPANY.phones[0].href}
-                  className="transition-colors hover:text-[#D9A52E]"
-                >
-                  {COMPANY.phones[0].display}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -189,6 +180,15 @@ export function Footer() {
                   className="transition-colors hover:text-[#D9A52E]"
                 >
                   {COMPANY.phones[1].display}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A52E]" />
+                <a
+                  href={COMPANY.phones[0].href}
+                  className="transition-colors hover:text-[#D9A52E]"
+                >
+                  {COMPANY.phones[0].display}
                 </a>
               </li>
               <li className="flex items-start gap-3">

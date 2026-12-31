@@ -3,10 +3,28 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, Mail, ShieldCheck, ArrowRight } from "lucide-react";
+import { Menu, X, Mail, ShieldCheck, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { BrandLogo } from "./BrandLogo";
 import { COMPANY, NAV_LINKS } from "@/lib/company";
+
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+    </svg>
+  );
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -38,11 +56,14 @@ export function Header() {
           </div>
           <div className="flex items-center gap-6">
             <a
-              href={COMPANY.phones[0].href}
+              href={COMPANY.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp ${COMPANY.phones[1].display}`}
               className="inline-flex items-center gap-1.5 transition-colors hover:text-[#D9A52E]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#D9A52E]" />
-              <span>{COMPANY.phones[0].display}</span>
+              <WhatsAppIcon className="h-3.5 w-3.5 text-[#D9A52E]" />
+              <span>{COMPANY.phones[1].display}</span>
             </a>
             <a
               href={COMPANY.emailHref}
@@ -177,11 +198,14 @@ export function Header() {
                   </Link>
                   <div className="flex flex-col gap-1.5 px-1 pt-1 text-xs text-[#4A5A6D]">
                     <a
-                      href={COMPANY.phones[0].href}
+                      href={COMPANY.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`WhatsApp ${COMPANY.phones[1].display}`}
                       className="inline-flex items-center gap-2 py-1 font-medium text-[#071B35]"
                     >
-                      <Phone className="h-3.5 w-3.5 text-[#D9A52E]" />
-                      <span>{COMPANY.phones[0].display}</span>
+                      <WhatsAppIcon className="h-3.5 w-3.5 text-[#D9A52E]" />
+                      <span>{COMPANY.phones[1].display}</span>
                     </a>
                     <a
                       href={COMPANY.emailHref}
